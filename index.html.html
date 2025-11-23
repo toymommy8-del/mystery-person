@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mystery Person Randomizer (Password-Protected Reset)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 40px; background: #111; color: #fff; }
+  #card { font-size: 2rem; margin: 30px 0; }
+  #count { font-size: 1.2rem; margin-bottom: 20px; }
+  button { padding: 15px 25px; font-size: 1.1rem; background: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer; margin: 10px;}
+  #reset { background: #2196F3; }
+  button:disabled { background: gray; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<h1>Mystery Person Randomizer</h1>
+<h3>No repeats • Counter • Password reset</h3>
+
+<div id="count"></div>
+<div id="card">Click the button to get your mystery person!</div>
+
+<button onclick="drawCard()" id="btn">Get a Mystery Person</button>
+<button onclick="passwordReset()" id="reset">Reset</button>
+
+<script>
+let fullList = [
+"Barista","Nurse","Librarian","Landscaper","Police officer","Gamer","Construction worker",
+"Dishwasher","Pilot","Cashier","TikTok dancer","Mechanic","Teacher","Grocery shelf-stocker",
+"EMT","Photographer","Firefighter","Delivery driver","Baker","Student","Veterinarian","Janitor",
+"DJ","Babysitter","Bus driver","Fast-food worker","Singer","Electrician","Pet groomer","Doctor",
+"Chef","Athlete","Flight attendant","Plumber","Actor","Security guard","Housekeeper","Coach",
+"Parent","Mail carrier"
+];
+
+let people = [...fullList];
+
+function updateCount() {
+    document.getElementById("count").innerHTML = 
+        "Cards remaining: " + people.length + " / " + fullList.length;
+}
+
+function drawCard() {
+    if (people.length === 0) {
+        document.getElementById("card").innerHTML = "All cards have been used!";
+        document.getElementById("btn").disabled = true;
+        return;
+    }
+    let index = Math.floor(Math.random() * people.length);
+    let person = people[index];
+    people.splice(index, 1);
+
+    document.getElementById("card").innerHTML = person;
+    updateCount();
+}
+
+function passwordReset() {
+    let pw = prompt("Teacher reset only. Enter password:");
+    if (pw === "RESET123") {
+        resetList();
+    } else if (pw !== null) {
+        alert("Incorrect password.");
+    }
+}
+
+function resetList() {
+    people = [...fullList];
+    document.getElementById("btn").disabled = false;
+    document.getElementById("card").innerHTML = "List reset! Click the button to draw.";
+    updateCount();
+}
+
+updateCount();
+</script>
+
+</body>
+</html>
